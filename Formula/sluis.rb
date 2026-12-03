@@ -1,33 +1,40 @@
 # Template for lab271/homebrew-sluis Formula/sluis.rb. The release workflow
-# fills in 0.53.3 and the @SHA_*@ checksums and pushes the result.
+# fills in 0.54.0 and the @SHA_*@ checksums and pushes the result.
 class Sluis < Formula
   desc "Sovereign software supply chain proxy"
   homepage "https://github.com/lab271/sluis"
-  version "0.53.3"
+  version "0.54.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/lab271/sluis/releases/download/v0.53.3/sluis-v0.53.3-aarch64-apple-darwin.tar.gz"
-      sha256 "12065f7b751ddf27fd0bd000179aef4671a36ca79305ee9ff43680451285f5e3"
+      url "https://github.com/lab271/sluis/releases/download/v0.54.0/sluis-v0.54.0-aarch64-apple-darwin.tar.gz"
+      sha256 "eabc822ec69c764a7f2cf5d97cdfb1fab8659f70c8c98b61b0abd610f08455b8"
     end
     on_intel do
-      url "https://github.com/lab271/sluis/releases/download/v0.53.3/sluis-v0.53.3-x86_64-apple-darwin.tar.gz"
-      sha256 "876999d1198bf6f8bd1ed08c636ba3b3400e743266a12a0af8ddf975a4bd3236"
+      url "https://github.com/lab271/sluis/releases/download/v0.54.0/sluis-v0.54.0-x86_64-apple-darwin.tar.gz"
+      sha256 "0d5e64d49e2987dcf038368b2c524613ccc377c9725f5cc9eda3655e663a3c17"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/lab271/sluis/releases/download/v0.53.3/sluis-v0.53.3-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "f386fef43a6c7bad17e1f56321e69e0229d256cfd14b055f45e999d6024e7c24"
+      url "https://github.com/lab271/sluis/releases/download/v0.54.0/sluis-v0.54.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "5e835f8be81d7b0000891cf18f2c37e4a3f96dfb03076c44f4c22e5632488e0b"
     end
   end
 
   conflicts_with "sluis-source", because: "both install the sluis binary"
 
   def install
-    bin.install "sluis"
+    bin.install "sluis", "sluis-menubar"
+  end
+
+  def caveats
+    <<~EOS
+      Enroll once:           sluis login --code 'sluis-invite:...'
+      Menu bar icon (macOS): sluis-menubar install
+    EOS
   end
 
   # `brew services start sluis` runs the per-user proxy. Enroll first with
