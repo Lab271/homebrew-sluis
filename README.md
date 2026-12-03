@@ -6,7 +6,7 @@ workflow on every tag; do not edit them by hand.
 
 | Formula | What it installs |
 |---|---|
-| `lab271/sluis/sluis` | the prebuilt binary (macOS and Linux), plus `sluis-menubar` |
+| `lab271/sluis/sluis` | the prebuilt binary (macOS arm64 and x86_64, Linux x86_64), plus `sluis-menubar` |
 | `lab271/sluis/sluis-source` | builds the same from source with cargo; conflicts with `sluis` |
 
 ## Install on macOS
