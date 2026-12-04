@@ -1,3 +1,5 @@
+<!-- Source of lab271/homebrew-sluis README.md. The release workflow copies this
+     file into the tap on every tag; edit it here, not in the tap. -->
 # homebrew-sluis
 
 Homebrew tap for [sluis](https://github.com/Lab271/sluis), the sovereign
@@ -6,8 +8,8 @@ workflow on every tag; do not edit them by hand.
 
 | Formula | What it installs |
 |---|---|
-| `lab271/sluis/sluis` | the prebuilt binary (macOS arm64 and x86_64, Linux x86_64), plus `sluis-menubar` |
-| `lab271/sluis/sluis-source` | builds the same from source with cargo; conflicts with `sluis` |
+| `lab271/sluis/sluis` | the prebuilt binary (macOS arm64 and x86_64, Linux x86_64), plus `sluis-bar` on macOS |
+| `lab271/sluis/sluis-source` | builds the same from source (cargo, and Swift on macOS); conflicts with `sluis` |
 
 ## Install on macOS
 
@@ -16,18 +18,33 @@ You need an invitation from the sluis server's operator (`sluis-invite:...`).
 ```sh
 brew install lab271/sluis/sluis
 sluis login --code 'sluis-invite:...'   # once: enrolls this machine
-sluis setup                             # points cargo, npm, uv, pip and go at the proxy
-sluis-menubar install                   # SwiftBar, the menu bar icon, and the service
+sluis-bar install                       # the proxy as a launchd service, the menu bar icon, `sluis setup`
 ```
 
-- `brew services` runs `sluis proxy` on `127.0.0.1:7271`, started at login and
-  restarted if it stops. It has no arguments: it uses the server you enrolled
-  with (the host from `sluis status`, on the gate port 7272).
-- `sluis-menubar install` installs [SwiftBar](https://swiftbar.app) if it is
-  missing, adds the sluis plugin and starts the service. In SwiftBar's menu,
-  Settings, tick "Launch at login".
-- The proxy's text log is `$(brew --prefix)/var/log/sluis-proxy.log`.
+No invitation yet? `sluis-bar install` still works; the proxy stays off until
+you enroll, from the menu bar icon (Log in…) or with `sluis login` and
+`sluis-bar install` again.
+
+- `sluis-bar install` writes two launchd agents in `~/Library/LaunchAgents`:
+  the proxy (`io.lab271.sluis`) and the menu bar icon (`io.lab271.sluis-bar`).
+  Both start at login. The proxy listens on `127.0.0.1:7271` and restarts if it
+  stops. It stays off until this machine is enrolled.
+- `sluis-bar install` also runs `sluis setup`, which points cargo, npm, uv, pip
+  and go at the proxy (once enrolled; the menu's Log in… does it then).
+  `--no-setup` leaves them alone; `--no-bar` installs the service without the icon.
+- The proxy has no arguments: it uses the server you enrolled with, the
+  invitation's host on the gate port 7272. The Log in… dialog shows that server
+  and lets you change it, if yours listens elsewhere.
+- `sluis-bar start | stop | restart | status` drive the service from a terminal;
+  the same are in the menu.
+- The proxy's text log is `~/Library/Logs/sluis/proxy.log`.
 - Homebrew 7 asks you to trust a third-party tap first: `brew trust lab271/sluis`.
+
+### Coming from SwiftBar or `brew services`
+
+`sluis-bar install` stops `brew services` for `sluis` and removes the old
+`sluis-menubar` SwiftBar plugin. SwiftBar itself stays installed; remove it with
+`brew uninstall --cask swiftbar` if you do not use it for anything else.
 
 ## Linux
 
@@ -39,9 +56,8 @@ icon.
 
 ```sh
 brew upgrade lab271/sluis/sluis
-sluis setup --undo           # restore the package managers' config files
-sluis-menubar uninstall      # remove the menu bar plugin
-brew services stop sluis
+sluis-bar restart            # run the new binary
+sluis-bar uninstall          # stop the service, remove the icon, `sluis setup --undo`
 brew uninstall sluis
 ```
 
