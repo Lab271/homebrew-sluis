@@ -1,26 +1,26 @@
 # Template for lab271/homebrew-sluis Formula/sluis.rb. The release workflow
-# fills in 0.69.1 and the @SHA_*@ checksums and pushes the result.
+# fills in 0.70.0 and the @SHA_*@ checksums and pushes the result.
 class Sluis < Formula
   desc "Sovereign software supply chain proxy"
   homepage "https://github.com/lab271/sluis"
-  version "0.69.1"
+  version "0.70.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/lab271/sluis/releases/download/v0.69.1/sluis-v0.69.1-aarch64-apple-darwin.tar.gz"
-      sha256 "67134e81b136ad373947f0a0acc9871212ca8bcbaad98d576256c7bd7e7ee0c0"
+      url "https://github.com/lab271/sluis/releases/download/v0.70.0/sluis-v0.70.0-aarch64-apple-darwin.tar.gz"
+      sha256 "2efda1ff65bbb237d31eab2b2bd0daf757add2c8f0397084fa9c7b40ba1cdeac"
     end
     on_intel do
-      url "https://github.com/lab271/sluis/releases/download/v0.69.1/sluis-v0.69.1-x86_64-apple-darwin.tar.gz"
-      sha256 "e90ad4399bc959d2b4e025c88547a35e2410f90bb6207d9e6b659fa2aed08812"
+      url "https://github.com/lab271/sluis/releases/download/v0.70.0/sluis-v0.70.0-x86_64-apple-darwin.tar.gz"
+      sha256 "cfb9dbe719a7be230d548059f33726b877d4f9d1d7933a71840257814e2739c8"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/lab271/sluis/releases/download/v0.69.1/sluis-v0.69.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "94cd15b82b9147bee683e78ca1e89e6077aa60c416b86cc6eef7193ac9291c67"
+      url "https://github.com/lab271/sluis/releases/download/v0.70.0/sluis-v0.70.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "15e715edb619da819bc00ee953ef101b44e49f56666ef227494ebe4863f27443"
     end
   end
 
